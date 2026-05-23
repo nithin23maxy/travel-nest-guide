@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelnest - Premium Interactive Travel Planner</title>
+    <meta name="description" content="Discover curated travel itineraries in India based on your budget. Interactive route maps, stays, and expert tips.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="background-container"></div>
+    
+    <main class="app-container">
+        <!-- Input Section -->
+        <section id="input-section" class="glass-panel active">
+            <div class="brand">
+                <span class="material-symbols-rounded logo-icon">explore</span>
+                <h1>Travelnest</h1>
+            </div>
+            <p class="brand-quote">"A good friend listens to your adventures. A best friend makes them with you"</p>
+            <p class="subtitle">Design your perfect escape. Select your budget range to view custom itineraries.</p>
+            
+            <form id="travel-form">
+                <div class="input-group">
+                    <label><span class="material-symbols-rounded">payments</span> Select Budget (INR)</label>
+                    <div class="budget-selector-grid" id="budget-buttons">
+                        <button type="button" class="budget-btn" data-value="1000-2000">₹1,000 - ₹2,000</button>
+                        <button type="button" class="budget-btn" data-value="2000-3000">₹2,000 - ₹3,000</button>
+                        <button type="button" class="budget-btn" data-value="3000-4000">₹3,000 - ₹4,000</button>
+                        <button type="button" class="budget-btn" data-value="4000-5000">₹4,000 - ₹5,000</button>
+                        <button type="button" class="budget-btn" data-value="5000-7000">₹5,000 - ₹7,000</button>
+                    </div>
+                    <input type="hidden" id="selected-budget" required>
+                    <p class="budget-warning">
+                        <span class="material-symbols-rounded">warning</span>
+                        This is an approximate budget and it may also exceed. Please check the prices once.
+                    </p>
+                </div>
+                
+                <div class="input-group" id="days-group">
+                    <label for="days"><span class="material-symbols-rounded">calendar_month</span> Days Needed</label>
+                    <select id="days" required>
+                        <option value="1">1 Day</option>
+                        <option value="2">2 Days</option>
+                        <option value="3">3 Days</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="primary-btn">Generate Itinerary <span class="material-symbols-rounded">arrow_forward</span></button>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="glass-panel hidden">
+            <button id="back-btn" class="icon-btn" aria-label="Go Back"><span class="material-symbols-rounded">arrow_back</span></button>
+            
+            <header class="dashboard-header">
+                <div>
+                    <h2 id="display-place">Destination</h2>
+                    <p class="trip-summary" id="display-summary">1 Day • ₹1,000 - ₹2,000 Budget</p>
+                </div>
+                <div class="weather-widget">
+                    <span class="material-symbols-rounded">sunny</span>
+                    <span id="mock-weather">28°C / Clear</span>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left Side: Interactive Map Representation -->
+                <div class="card col-span-1 map-card">
+                    <div class="card-header">
+                        <h3><span class="material-symbols-rounded">map</span> Route & Places Map</h3>
+                    </div>
+                    <div class="card-body map-body">
+                        <!-- Stylized SVG Map Renderer -->
+                        <div id="interactive-map-container" class="map-visualization">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Details & Stays -->
+                <div class="card col-span-1 details-card">
+                    <div class="card-header">
+                        <h3><span class="material-symbols-rounded">receipt_long</span> Trip Summary & Stays</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Cost & Stays Summary -->
+                        <div class="summary-details-box">
+                            <div class="expense-row">
+                                <span>Estimated Budget:</span>
+                                <span class="cost-badge" id="budget-badge">₹1000-2000</span>
+                            </div>
+                            <div class="expense-row stay-info-row">
+                                <span>Accommodation:</span>
+                                <span class="stay-badge" id="stay-badge">No stay (Day trip)</span>
+                            </div>
+                            <div class="bargain-note hidden" id="bargain-note">
+                                <span class="material-symbols-rounded">info</span>
+                                <p id="bargain-text"></p>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Full-Width: Detailed Day Itinerary Timeline -->
+                <div class="card col-span-2 itinerary-timeline-card">
+                    <div class="card-header">
+                        <h3><span class="material-symbols-rounded">route</span> Day-by-Day Stops</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="day-tabs" id="day-tabs-container">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="timeline-container" id="timeline-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
